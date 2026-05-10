@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "fullName": { "type": "string" },
+        "college": { "type": "string" },
+        "department": { "type": "string" },
+        "hostel": { "type": "string" },
+        "yearOfStudy": { "type": "number" },
+        "age": { "type": "number" },
+        "gender": { "type": "string" },
+        "interestedIn": { "type": "string" },
+        "bio": { "type": "string" },
+        "crushCoins": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "ghostMode": { "type": "boolean" },
+        "spotlightOptIn": { "type": "boolean" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "photoUrls": { "type": "array", "items": { "type": "string" } },
+        "prompts": { 
+          "type": "array", 
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" }
+            }
+          }
+        },
+        "reelIntroUrl": { "type": "string" }
+      }
+    },
+    "Swipe": {
+      "title": "Swipe/Reaction",
+      "description": "A reaction or like sent to another user",
+      "type": "object",
+      "properties": {
+        "swiperId": { "type": "string" },
+        "swipedId": { "type": "string" },
+        "direction": { "type": "string", "enum": ["like", "pass", "superlike"] },
+        "reactedToType": { "type": "string", "enum": ["photo", "prompt"] },
+        "reactedToId": { "type": "string" },
+        "reactionEmoji": { "type": "string" },
+        "reactionComment": { "type": "string" },
+        "reactionVoiceUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Mutual connection between two users",
+      "type": "object",
+      "properties": {
+        "userIds": { "type": "array", "items": { "type": "string" } },
+        "matchedAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Message within a match chat",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "gif", "voice", "system"] },
+        "voiceUrl": { "type": "string" },
+        "seen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/swipes/{swipeId}": {
+      "schema": "Swipe",
+      "description": "Individual swipes and reactions"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Mutual matches"
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages"
+    }
+  }
+}

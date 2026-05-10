@@ -1,0 +1,14 @@
+{
+  "name": "CampusCrush",
+  "description": "Exclusively for elite university students in Gandhinagar. Designed to actually get you a date on campus.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "Full-stack Express/Vite",
+    "Firebase Authentication",
+    "Firestore Real-time Database",
+    "Mobile-first Hinge-style UI"
+  ]
+}
